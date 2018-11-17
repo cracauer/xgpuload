@@ -41,7 +41,7 @@ appdefaultdir = @appdefaultdir@
 dist_appdefault_DATA = \
         app-defaults/XLoad
 
-EXTRA_DIST = xload.bit
+EXTRA_DIST = xload.bit README.md
 MAINTAINERCLEANFILES = ChangeLog INSTALL
 
 .PHONY: ChangeLog INSTALL
