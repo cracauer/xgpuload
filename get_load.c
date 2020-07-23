@@ -212,7 +212,7 @@ void InitLoadPoint()				/* SYSV386 version */
 	xload_error("cannot read", VAR_NAME);
 
     if ((p=(struct proc *)malloc(v.v_proc*sizeof(*p))) == NULL)
-	xload_error("cannot allocat space for", PROC_NAME);
+	xload_error("cannot allocate space for", PROC_NAME);
 
     first_buf = (XtPointer) namelist[2].n_value;
     last_buf  = (char *)first_buf + v.v_buf * sizeof(struct buf);
