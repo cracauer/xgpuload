@@ -102,12 +102,6 @@ as \fI/dev/kmem\fP and turn on the \fIset group id\fP permission flag.
 .PP
 Reading the load average is inherently non-portable.  Therefore, the routine
 used to read it (get_load.c) must be ported to each new operating system.
-.SH COPYRIGHT
-Copyright \(co X Consortium
-.br
-See
-.BR X (__miscmansuffix__)
-for a full statement of rights and permissions.
 .SH AUTHORS
 K. Shane Hartman (MIT-LCS) and Stuart A. Malone (MIT-LCS);
 .br
