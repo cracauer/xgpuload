@@ -23,7 +23,7 @@ dnl Process this file with autoconf to create configure.
 
 # Initialize Autoconf
 AC_PREREQ([2.60])
-AC_INIT([xload], [1.1.3],
+AC_INIT([xload], [1.1.4],
 	[https://gitlab.freedesktop.org/xorg/app/xload/issues], [xload])
 AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_SRCDIR([Makefile.am])
