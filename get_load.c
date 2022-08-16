@@ -569,16 +569,11 @@ void GetLoadPoint(
  */
 
 #          ifndef KERNEL_LOAD_VARIABLE
-#           ifdef USG
-#            define KERNEL_LOAD_VARIABLE "sysinfo"
-#            define SYSINFO
-#           else
 #            ifdef SVR4
 #             define KERNEL_LOAD_VARIABLE "avenrun"
 #            else
 #             define KERNEL_LOAD_VARIABLE "_avenrun"
 #            endif
-#           endif
 #          endif /* KERNEL_LOAD_VARIABLE */
 
 static struct nlist namelist[] = {	    /* namelist for vmunix grubbing */
