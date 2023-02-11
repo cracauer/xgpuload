@@ -207,7 +207,14 @@ main(int argc, char **argv)
     bindtextdomain("xload", domaindir);
 #endif
 
-    if (argc != 1) usage();
+    if (argc != 1) {
+	fputs(gettext("Unknown argument(s):"), stderr);
+	for (int n = 1; n < argc; n++) {
+	    fprintf(stderr, " %s", argv[n]);
+	}
+	fputs("\n\n", stderr);
+	usage();
+    }
 
     XtGetApplicationResources( toplevel, (XtPointer) &resources,
 			      my_resources, XtNumber(my_resources),
