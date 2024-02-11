@@ -128,7 +128,7 @@ void GetLoadPoint(
 
 # else /* not HAVE_GETLOADAVG */
 
-#  if defined(att) || defined(QNX4)
+#  if defined(QNX4)
 #   define LOADSTUB
 #  endif
 
