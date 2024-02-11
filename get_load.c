@@ -392,16 +392,9 @@ void GetLoadPoint(
 #          endif
 
 #          ifndef KERNEL_FILE
-
-#           ifdef hpux
-#            define KERNEL_FILE "/hp-ux"
-#           endif /* hpux */
-
-
 /*
  * provide default for everyone else
  */
-#           ifndef KERNEL_FILE
 #            ifdef SVR4
 #             define KERNEL_FILE "/stand/unix"
 #            else
@@ -421,7 +414,6 @@ void GetLoadPoint(
 #               define KERNEL_FILE "/vmunix"
 #              endif /* BSD */
 #            endif /* SVR4 */
-#           endif /* KERNEL_FILE */
 #          endif /* KERNEL_FILE */
 
 
@@ -429,14 +421,6 @@ void GetLoadPoint(
 #           if defined(BSD) && (BSD >= 199103)
 #            define KERNEL_LOAD_VARIABLE "_averunnable"
 #           endif /* BSD >= 199103 */
-
-#           ifdef hpux
-#            ifdef __hp9000s800
-#             define KERNEL_LOAD_VARIABLE "avenrun"
-#            endif /* hp9000s800 */
-#           endif /* hpux */
-
-
 #          endif /* KERNEL_LOAD_VARIABLE */
 
 /*
