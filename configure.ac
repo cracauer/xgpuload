@@ -72,7 +72,7 @@ AM_CONDITIONAL(USE_GETTEXT, test "x$USE_GETTEXT" = "xyes")
 # BSD & GNU libc use <stdlib.h>, Solaris requires <sys/loadavg.h>
 AC_CHECK_FUNCS([getloadavg], [AC_CHECK_HEADERS([sys/loadavg.h])])
 
-AC_CHECK_HEADERS([paths.h])
+AC_CHECK_HEADERS([paths.h protocols/rwhod.h])
 
 # Checks for pkg-config packages
 PKG_CHECK_MODULES(XLOAD, xaw7 xmu xt x11 [xproto >= 7.0.17])

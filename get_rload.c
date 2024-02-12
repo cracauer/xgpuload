@@ -12,7 +12,7 @@
 /* Not all OS supports get_rload
    steal the STUB idea from get_load
  */
-#if defined(__CYGWIN__) || defined(_WIN32)
+#ifndef HAVE_PROTOCOLS_RWHOD_H
 #define RLOADSTUB
 #endif
 
