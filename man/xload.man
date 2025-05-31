@@ -1,5 +1,5 @@
 .\"
-.TH XLOAD 1 __xorgversion__
+.TH XLOAD 1 2023-02-11 __xorgversion__
 .SH NAME
 xload \- system load average display for X
 .SH SYNOPSIS
@@ -14,14 +14,12 @@ The
 .B xload
 program displays a periodically updating histogram of the system load average.
 .SH OPTIONS
-.PP
 .B Xload
 accepts all of the standard X Toolkit command line options (see
 .BR X (__miscmansuffix__)).
 The order of the options is unimportant.
 .B xload
 also accepts the following additional options:
-.PP
 .TP 8
 \fB\-hl\fP \fIcolor\fP or \fB\-highlight\fP \fIcolor\fP
 This option specifies the color of the scale lines.
@@ -52,7 +50,6 @@ where one division represents one load average point.
 If the load goes above this number, \fBxload\fP will create more divisions,
 but it will never use fewer than this number.
 The default is 1.
-.PP
 .TP 8
 .B \-update \fIseconds\fP
 This option specifies the interval in seconds at which \fBxload\fP
@@ -91,7 +88,6 @@ XLoad  xload
 .fi
 .sp
 .SH ENVIRONMENT
-.PP
 .TP 8
 .B DISPLAY
 to get the default host and display number.
