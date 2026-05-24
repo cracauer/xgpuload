@@ -71,10 +71,10 @@ core
 *.tar.bz2
 *.tar.gz
 #
-#		Add & Override patterns for xload 
+#		Add & Override patterns for xload
 #
 #		Edit the following section as needed
 # For example, !report.pc overrides *.pc. See 'man gitignore'
-# 
+#
 xload
 xload.po
