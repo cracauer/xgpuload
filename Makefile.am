@@ -43,6 +43,7 @@ dist_appdefault_DATA = \
         app-defaults/XLoad
 
 EXTRA_DIST = xload.bit README.md
+EXTRA_DIST += meson.build meson.options po/LINGUAS po/POTFILES po/meson.build
 MAINTAINERCLEANFILES = ChangeLog INSTALL
 
 .PHONY: ChangeLog INSTALL
