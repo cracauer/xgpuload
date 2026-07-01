@@ -57,10 +57,12 @@ conf.set('HAVE_ASPRINTF',
          cc.has_function('asprintf', args: system_extensions) ? '1' : false)
 
 # Internationalization & localization support
-use_gettext = cc.has_function('gettext')
+libintl_prefix = '#include <libintl.h>'
+use_gettext = cc.has_function('gettext', prefix: libintl_prefix)
 if use_gettext == false
   dep_libintl = cc.find_library('intl', required: false)
-  use_gettext = cc.has_function('gettext', dependencies: dep_libintl)
+  use_gettext = cc.has_function('gettext', dependencies: dep_libintl,
+                                prefix: libintl_prefix)
   if use_gettext == true
     deps += dep_libintl
   endif
