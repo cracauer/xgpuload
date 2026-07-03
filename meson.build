@@ -54,7 +54,8 @@ endif
 
 # Checks for library functions.
 conf.set('HAVE_ASPRINTF',
-         cc.has_function('asprintf', args: system_extensions) ? '1' : false)
+         cc.has_function('asprintf', args: system_extensions,
+                         prefix: '#include <stdio.h>') ? '1' : false)
 
 # Internationalization & localization support
 libintl_prefix = '#include <libintl.h>'
@@ -81,8 +82,13 @@ conf.set_quoted('LOCALEDIR', localedir)
 
 # getloadavg: 4.3BSD-Reno & later, glibc 2.2 & later, Solaris 7 & later
 # BSD & GNU libc use <stdlib.h>, Solaris requires <sys/loadavg.h>
+getloadavg_prefix = [ '#include <stdlib.h>' ]
+if cc.check_header('sys/loadavg.h')
+  getloadavg_prefix += '#include <sys/loadavg.h>'
+endif
 conf.set('HAVE_GETLOADAVG',
-         cc.has_function('getloadavg', args: system_extensions) ? '1' : false)
+         cc.has_function('getloadavg', args: system_extensions,
+                         prefix: getloadavg_prefix) ? '1' : false)
 
 # Replacement for AC_CHECK_HEADERS
 foreach h: ['sys/loadavg.h', 'paths.h', 'protocols/rwhod.h']
