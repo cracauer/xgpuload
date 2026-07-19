@@ -25,7 +25,7 @@
 project(
   'xload',
   'c',
-  version: '1.2.0',
+  version: '1.2.1',
   license: 'X11 AND MIT',
   license_files: 'COPYING',
   meson_version: '>= 1.1.0',
@@ -158,7 +158,7 @@ custom_target(
     prog_sed,
     '-e', f's/__xorgversion__/"@package_string@" "X Version 11"/',
     '-e', 's/__appmansuffix__/1/g',
-    '-e', 's/__drivermansuffix__/4/g', 
+    '-e', 's/__drivermansuffix__/4/g',
     '-e', 's/__miscmansuffix__/7/g',
     '-e', f's%__apploaddir__%@appdefaultdir@%g',
     '@INPUT@',
