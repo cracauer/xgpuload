@@ -52,6 +52,14 @@ if cc.has_argument('-fno-strict-aliasing')
   add_project_arguments('-fno-strict-aliasing', language: 'c')
 endif
 
+# Checks for pkg-config packages
+dep_libxaw = dependency('xaw7', required: true)
+dep_libxmu = dependency('xmu', required: true)
+dep_libxt  = dependency('xt', required: true)
+dep_libx11 = dependency('x11', required: true)
+dep_xproto = dependency('xproto', required: true, version: '>= 7.0.17')
+deps = [dep_libxaw, dep_libxmu, dep_libxt, dep_libx11, dep_xproto]
+
 # Checks for library functions.
 conf.set('HAVE_ASPRINTF',
          cc.has_function('asprintf', args: system_extensions,
@@ -105,14 +113,6 @@ foreach h: ['sys/loadavg.h', 'paths.h', 'protocols/rwhod.h']
     description: f'Define to 1 if you have the <@h@> header file.',
   )
 endforeach
-
-# Checks for pkg-config packages
-dep_libxaw = dependency('xaw7', required: true)
-dep_libxmu = dependency('xmu', required: true)
-dep_libxt  = dependency('xt', required: true)
-dep_libx11 = dependency('x11', required: true)
-dep_xproto = dependency('xproto', required: true, version: '>= 7.0.17')
-deps = [dep_libxaw, dep_libxmu, dep_libxt, dep_libx11, dep_xproto]
 
 config_h = configure_file(output: 'config.h', configuration: conf)
 add_project_arguments('-DHAVE_CONFIG_H', language: ['c'])
