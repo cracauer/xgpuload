@@ -25,7 +25,7 @@
 project(
   'xload',
   'c',
-  version: '1.2.1',
+  version: '1.2.2',
   license: 'X11 AND MIT',
   license_files: 'COPYING',
   meson_version: '>= 1.1.0',
