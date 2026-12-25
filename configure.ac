@@ -23,8 +23,7 @@ dnl Process this file with autoconf to create configure.
 
 # Initialize Autoconf
 AC_PREREQ([2.60])
-AC_INIT([xload], [1.2.2],
-	[https://gitlab.freedesktop.org/xorg/app/xload/-/issues], [xload])
+AC_INIT([xgpuload], [1.2.2], [], [xgpuload])
 AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_SRCDIR([Makefile.am])
 AC_CONFIG_HEADERS([config.h])
@@ -69,7 +68,7 @@ AM_CONDITIONAL(USE_GETTEXT, test "x$USE_GETTEXT" = "xyes")
 AC_CHECK_HEADERS([protocols/rwhod.h])
 
 # Checks for pkg-config packages
-PKG_CHECK_MODULES(XLOAD, xaw7 xmu xt x11 [xproto >= 7.0.17])
+PKG_CHECK_MODULES(XGPULOAD, xaw7 xmu xt x11 [xproto >= 7.0.17])
 
 PKG_CHECK_MODULES(APPDEFS, xt)
 xt_appdefaultdir=`$PKG_CONFIG --variable=appdefaultdir xt`

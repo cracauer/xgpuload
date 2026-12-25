@@ -44,18 +44,18 @@ from the X Consortium.
 #include <X11/Intrinsic.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include "xload.h"
+#include "xgpuload.h"
 
 /*
  * Prints one line per GPU, holding its utilization as an integer percentage.
  *
- * The environment variable XLOAD_NVIDIA_SMI replaces the plain "nvidia-smi",
+ * The environment variable XGPULOAD_NVIDIA_SMI replaces the plain "nvidia-smi",
  * for example with "ssh somehost nvidia-smi".  The shell expands it, and eval
  * makes quoting inside it work.  Commands such as ssh must not read from our
  * terminal, hence /dev/null.
  */
 #define GPU_LOAD_COMMAND \
-    "eval \"${XLOAD_NVIDIA_SMI:-nvidia-smi}" \
+    "eval \"${XGPULOAD_NVIDIA_SMI:-nvidia-smi}" \
     " --query-gpu=utilization.gpu --format=csv,noheader,nounits\" </dev/null"
 
 void InitLoadPoint(void)
@@ -111,13 +111,13 @@ void GetLoadPoint(
     }
 
     if (!worked_before) {
-	fprintf(stderr, "xload: couldn't obtain GPU load from nvidia-smi\n");
+	fprintf(stderr, "xgpuload: couldn't obtain GPU load from nvidia-smi\n");
 	exit(EXIT_FAILURE);
     }
 
     /* Possibly a temporary problem, so keep running */
     if (!warned) {
-	fprintf(stderr, "xload: couldn't obtain GPU load from nvidia-smi, "
+	fprintf(stderr, "xgpuload: couldn't obtain GPU load from nvidia-smi, "
 		"showing 0 until it recovers\n");
 	warned = True;
     }

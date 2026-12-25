@@ -23,7 +23,7 @@
 #
 
 project(
-  'xload',
+  'xgpuload',
   'c',
   version: '1.2.2',
   license: 'X11 AND MIT',
@@ -107,17 +107,17 @@ add_project_arguments('-DHAVE_CONFIG_H', language: ['c'])
 
 add_project_arguments('-D_CONST_X_STRING', language: ['c'])
 
-xload_sources = [
+xgpuload_sources = [
   config_h,
   'get_load.c',
   'get_rload.c',
-  'xload.c',
-  'xload.h',
+  'xgpuload.c',
+  'xgpuload.h',
 ]
 
 executable(
-  'xload',
-  xload_sources,
+  'xgpuload',
+  xgpuload_sources,
   dependencies: deps,
   install: true
 )
@@ -131,7 +131,7 @@ summary('appdefaultdir', appdefaultdir)
 
 # App default files  (*.ad)
 install_data(
- 'app-defaults/XLoad',
+ 'app-defaults/XGpuLoad',
  install_dir: appdefaultdir,
 )
 
@@ -139,9 +139,9 @@ install_data(
 prog_sed = find_program('sed')
 
 custom_target(
-  'xload.man',
-  input: 'man/xload.man',
-  output: 'xload.1',
+  'xgpuload.man',
+  input: 'man/xgpuload.man',
+  output: 'xgpuload.1',
   command: [
     prog_sed,
     '-e', f's/__xorgversion__/"@package_string@" "X Version 11"/',

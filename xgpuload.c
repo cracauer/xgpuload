@@ -52,7 +52,7 @@ from the X Consortium.
 
 
 /*
- * xload - display GPU load in a window
+ * xgpuload - display GPU load in a window
  */
 
 #ifdef HAVE_CONFIG_H
@@ -73,7 +73,7 @@ from the X Consortium.
 #include <X11/Xaw/Paned.h>
 #include <X11/Xaw/StripChart.h>
 #include <X11/Xmu/SysUtil.h>
-#include "xload.h"
+#include "xgpuload.h"
 
 #ifdef USE_GETTEXT
 # include <X11/Xlocale.h>
@@ -82,7 +82,7 @@ from the X Consortium.
 # define gettext(a) (a)
 #endif
 
-#include "xload.bit"
+#include "xgpuload.bit"
 
 static char *ProgramName;
 
@@ -110,10 +110,10 @@ static XrmOptionDescRec options[] = {
 
 /*
  * The structure containing the resource information for the
- * Xload application resources.
+ * Xgpuload application resources.
  */
 
-#define Offset(field) (XtOffsetOf(XLoadResources, field))
+#define Offset(field) (XtOffsetOf(XGpuLoadResources, field))
 
 static XtResource my_resources[] = {
   {"showLabel", XtCBoolean, XtRBoolean, sizeof(Boolean),
@@ -127,9 +127,9 @@ static XtResource my_resources[] = {
 
 #undef Offset
 
-XLoadResources resources;
+XGpuLoadResources resources;
 
-static XtActionsRec xload_actions[] = {
+static XtActionsRec xgpuload_actions[] = {
     { "quit",	quit },
 };
 static Atom wm_delete_window;
@@ -213,16 +213,16 @@ main(int argc, char **argv)
 
     XtSetLanguageProc(NULL, (XtLanguageProc) NULL, NULL);
 
-    toplevel = XtAppInitialize(&app_con, "XLoad", options, XtNumber(options),
+    toplevel = XtAppInitialize(&app_con, "XGpuLoad", options, XtNumber(options),
 			       &argc, argv, NULL, NULL, (Cardinal) 0);
 
 #ifdef USE_GETTEXT
-    textdomain("xload");
+    textdomain("xgpuload");
 
     if ((domaindir = getenv ( "TEXTDOMAINDIR" )) == NULL) {
 	domaindir = LOCALEDIR;
     }
-    bindtextdomain("xload", domaindir);
+    bindtextdomain("xgpuload", domaindir);
 #endif
 
     if (argc != 1) {
@@ -248,7 +248,7 @@ main(int argc, char **argv)
 
 	snprintf (name, sizeof(name), "%s.paned.load.update", XtName(toplevel));
 	found = XrmGetResource (XtScreenDatabase(XtScreen(toplevel)),
-				name, "XLoad.Paned.StripChart.Interval",
+				name, "XGpuLoad.Paned.StripChart.Interval",
 				&type, &db_value);
 	if (found) {
 	    int_value.size = sizeof(int);
@@ -266,7 +266,7 @@ main(int argc, char **argv)
      	 * This is a hack so that f.delete will do something useful in this
      	 * single-window application.
      	 */
-    	XtAppAddActions (app_con, xload_actions, XtNumber(xload_actions));
+    	XtAppAddActions (app_con, xgpuload_actions, XtNumber(xgpuload_actions));
     	XtOverrideTranslations(toplevel,
 		    	XtParseTranslationTable ("<Message>WM_PROTOCOLS: quit()"));
 
@@ -276,8 +276,8 @@ main(int argc, char **argv)
 	    XtSetArg(args[0], XtNiconPixmap,
 		     XCreateBitmapFromData(XtDisplay(toplevel),
 				       	   XtScreen(toplevel)->root,
-				       	   (char *)xload_bits,
-				       	   xload_width, xload_height));
+				       	   (char *)xgpuload_bits,
+				       	   xgpuload_width, xgpuload_height));
 	    XtSetValues (toplevel, args, ONE);
     	}
 

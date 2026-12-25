@@ -1,18 +1,10 @@
-xload displays a periodically updating histogram of the GPU load, as
+xgpuload displays a periodically updating histogram of the GPU load, as
 reported by nvidia-smi.
 
-All questions regarding this software should be directed at the
-Xorg mailing list:
+To run a different command instead of the local nvidia-smi, for example to
+display the GPU load of another host, set the environment variable
+XGPULOAD_NVIDIA_SMI.  See the manual page for details.
 
-  https://lists.x.org/mailman/listinfo/xorg
-
-The primary development code repository can be found at:
+xgpuload is derived from xload, the X.Org system load average display:
 
   https://gitlab.freedesktop.org/xorg/app/xload
-
-Please submit bug reports and requests to merge patches there.
-
-For patch submission instructions, see:
-
-  https://www.x.org/wiki/Development/Documentation/SubmittingPatches
-

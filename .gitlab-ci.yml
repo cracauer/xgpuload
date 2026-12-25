@@ -88,11 +88,11 @@ autotools:
     - make
     - make check
     - make distcheck
-    - mv xload-*.tar.gz ..
+    - mv xgpuload-*.tar.gz ..
     - popd > /dev/null
   artifacts:
     paths:
-      - xload-*.tar.gz
+      - xgpuload-*.tar.gz
 
 #
 # The meson build, runs on the image built above.
@@ -128,8 +128,8 @@ meson from tarball:
   stage: test
   script:
     - mkdir -p _tarball_build
-    - tar xf xload-*.tar.gz -C _tarball_build
-    - cd _tarball_build/xload-*
+    - tar xf xgpuload-*.tar.gz -C _tarball_build
+    - cd _tarball_build/xgpuload-*
     - meson setup _builddir
     - meson compile -C _builddir
     - meson test -C _builddir
@@ -150,7 +150,7 @@ compare meson and autotools:
     # LIBS are specified in the same order as meson links them
     - ../autogen.sh --prefix=/usr
       CFLAGS="-O2 -D_FILE_OFFSET_BITS=64"
-      XLOAD_LIBS="-lXaw -lXt -lX11 -lXmu"
+      XGPULOAD_LIBS="-lXaw -lXt -lX11 -lXmu"
     - make V=1 srcdir='..' && make install DESTDIR=${PWD%_build}_inst
     - cd ..
     # get rid of expected differences between the two
@@ -164,7 +164,7 @@ check versions are in sync:
   stage: test
   script:
     - autoreconf -ivf
-    - ./configure --version | head -n 1 | sed -e 's/xload configure //' > autotools.version
+    - ./configure --version | head -n 1 | sed -e 's/xgpuload configure //' > autotools.version
     - meson introspect meson.build --projectinfo | jq -r '.version' > meson.version
     - diff -u autotools.version meson.version ||
       (echo "ERROR - autotools and meson versions not in sync" && false)

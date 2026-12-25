@@ -1,4 +1,4 @@
 get_load.c
 get_rload.c
-xload.c
-xload.h
+xgpuload.c
+xgpuload.h

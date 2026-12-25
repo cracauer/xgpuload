@@ -20,19 +20,19 @@
 #  PERFORMANCE OF THIS SOFTWARE.
 
 SUBDIRS = man
-bin_PROGRAMS = xload
+bin_PROGRAMS = xgpuload
 
 AM_CPPFLAGS = -D_CONST_X_STRING
-AM_CFLAGS = $(CWARNFLAGS) $(XLOAD_CFLAGS)
-xload_LDADD = $(XLOAD_LIBS)
+AM_CFLAGS = $(CWARNFLAGS) $(XGPULOAD_CFLAGS)
+xgpuload_LDADD = $(XGPULOAD_LIBS)
 
 ACLOCAL_AMFLAGS = -I m4
 
-xload_SOURCES =	\
+xgpuload_SOURCES =	\
         get_load.c \
         get_rload.c \
-        xload.c \
-        xload.h
+        xgpuload.c \
+        xgpuload.h
 
 # App default files
 DISTCHECK_CONFIGURE_FLAGS = --with-appdefaultdir=\$${datadir}/X11/app-defaults
@@ -40,9 +40,9 @@ DISTCHECK_CONFIGURE_FLAGS = --with-appdefaultdir=\$${datadir}/X11/app-defaults
 appdefaultdir = @appdefaultdir@
 
 dist_appdefault_DATA = \
-        app-defaults/XLoad
+        app-defaults/XGpuLoad
 
-EXTRA_DIST = xload.bit README.md
+EXTRA_DIST = xgpuload.bit README.md
 EXTRA_DIST += meson.build meson.options po/LINGUAS po/POTFILES po/meson.build
 MAINTAINERCLEANFILES = ChangeLog INSTALL
 
@@ -57,10 +57,10 @@ ChangeLog:
 dist-hook: ChangeLog INSTALL
 
 if USE_GETTEXT
-noinst_DATA = xload.po
+noinst_DATA = xgpuload.po
 
-xload.po: $(xload_SOURCES:%=$(srcdir)/%)
-	$(AM_V_GEN)xgettext -d xload -n $(xload_SOURCES:%=$(srcdir)/%)
+xgpuload.po: $(xgpuload_SOURCES:%=$(srcdir)/%)
+	$(AM_V_GEN)xgettext -d xgpuload -n $(xgpuload_SOURCES:%=$(srcdir)/%)
 
-CLEANFILES = xload.po
+CLEANFILES = xgpuload.po
 endif

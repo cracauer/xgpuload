@@ -7,7 +7,7 @@
 #include <fcntl.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include "xload.h"
+#include "xgpuload.h"
 
 /* Not all OS supports get_rload
    steal the STUB idea from get_load

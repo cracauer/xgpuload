@@ -1,31 +1,31 @@
 .\"
-.TH XLOAD 1 2023-02-11 __xorgversion__
+.TH XGPULOAD 1 2023-02-11 __xorgversion__
 .SH NAME
-xload \- GPU load display for X
+xgpuload \- GPU load display for X
 .SH SYNOPSIS
 .nf
-\fBxload\fP [\fI\-toolkitoption\fP ...] [\fB\-scale\fP \fIinteger\fP] [\fB\-update\fP \fIseconds\fP]
+\fBxgpuload\fP [\fI\-toolkitoption\fP ...] [\fB\-scale\fP \fIinteger\fP] [\fB\-update\fP \fIseconds\fP]
       [\fB\-hl\fP \fIcolor\fP | \fB\-highlight\fP \fIcolor\fP] [\fB\-remote\fP \fIhost\fP]
       [\fB\-jumpscroll\fP \fIpixels\fP] [\fB\-label\fP \fIstring\fP] [\fB\-nolabel\fP] [\fB\-lights\fP]
       [\fB\-help\fP|\fB\-version\fP]
 .fi
 .SH DESCRIPTION
 The
-.B xload
+.B xgpuload
 program displays a periodically updating histogram of the GPU load.
 It obtains the load by running
 .BR nvidia\-smi (1),
-or the command given in the environment variable \fBXLOAD_NVIDIA_SMI\fP.
+or the command given in the environment variable \fBXGPULOAD_NVIDIA_SMI\fP.
 .PP
 The load ranges from 0 (idle) to 1 (100% utilization).
 If there is more than one GPU, the average over all GPUs that report their
 utilization is shown.
 .SH OPTIONS
-.B Xload
+.B Xgpuload
 accepts all of the standard X Toolkit command line options (see
 .BR X (__miscmansuffix__)).
 The order of the options is unimportant.
-.B xload
+.B xgpuload
 also accepts the following additional options:
 .TP 8
 \fB\-hl\fP \fIcolor\fP or \fB\-highlight\fP \fIcolor\fP
@@ -46,9 +46,9 @@ displayed above the load graph.
 .TP 8
 .B \-lights
 When specified, this option causes
-.B xload
+.B xgpuload
 to display the current load by using the keyboard leds;
-xload lights the first keyboard led when the GPU load is 90% or more.
+xgpuload lights the first keyboard led when the GPU load is 90% or more.
 This option turns off the usual screen display.
 .TP 8
 .B \-scale \fIinteger\fP
@@ -57,37 +57,37 @@ where one division represents a load of 1 (100% GPU utilization).
 The default is 1.
 .TP 8
 .B \-update \fIseconds\fP
-This option specifies the interval in seconds at which \fBxload\fP
+This option specifies the interval in seconds at which \fBxgpuload\fP
 updates its display.
 The minimum amount of time allowed between updates is 1 second.
 The default is 10.
 .TP 8
 .B \-remote \fIhost\fP
-This option tells \fBxload\fP to display the system load average (not the GPU
+This option tells \fBxgpuload\fP to display the system load average (not the GPU
 load) of \fIhost\fP instead of
 \fIlocalhost\fP.
-\fBXload\fP gets the information from the \fBrwhod\fP database and consequently
+\fBXgpuload\fP gets the information from the \fBrwhod\fP database and consequently
 requires \fBrwhod\fP to be executing both on \fIlocalhost\fP and \fIhost\fP.
 .TP 8
 .B \-help
-This option specifies that \fBxload\fP should print a usage message and exit.
+This option specifies that \fBxgpuload\fP should print a usage message and exit.
 .TP 8
 .B \-version
-This option specifies that \fBxload\fP should print version info and exit.
+This option specifies that \fBxgpuload\fP should print version info and exit.
 .SH RESOURCES
 In addition to the resources available to each of the widgets used by
-\fBxload\fP there is one resource defined by the application itself.
+\fBxgpuload\fP there is one resource defined by the application itself.
 .TP 8
 .B showLabel (\fPclass \fIBoolean\fB)
 If False then no label will be displayed.
 .SH WIDGETS
 In order to specify resources, it is useful to know the hierarchy of
-the widgets which compose \fBxload\fR.
+the widgets which compose \fBxgpuload\fR.
 In the notation below, indentation indicates hierarchical structure.
 The widget class name is given first, followed by the widget instance name.
 .sp
 .nf
-XLoad  xload
+XGpuLoad  xgpuload
         Paned  paned
                 Label  label
                 StripChart  load
@@ -101,14 +101,14 @@ to get the default host and display number.
 .B PATH
 to find \fBnvidia\-smi\fP.
 .TP 8
-.B XLOAD_NVIDIA_SMI
+.B XGPULOAD_NVIDIA_SMI
 the command to run instead of \fBnvidia\-smi\fP.
 It is interpreted by the shell, with the \fBnvidia\-smi\fP options that
-\fBxload\fP needs added at the end.
+\fBxgpuload\fP needs added at the end.
 For example, this displays the GPU load of another host:
 .sp
 .nf
-    XLOAD_NVIDIA_SMI="ssh \-Tx \-o BatchMode=yes somehost nvidia\-smi" xload
+    XGPULOAD_NVIDIA_SMI="ssh \-Tx \-o BatchMode=yes somehost nvidia\-smi" xgpuload
 .fi
 .sp
 .TP 8
@@ -117,7 +117,7 @@ to get the name of a resource file that overrides the global resources
 stored in the RESOURCE_MANAGER property.
 .SH FILES
 .TP
-.I __apploaddir__/XLoad
+.I __apploaddir__/XGpuLoad
 specifies required resources
 .SH SEE ALSO
 .BR X (__miscmansuffix__),
@@ -125,7 +125,7 @@ specifies required resources
 .BR mem (__drivermansuffix__),
 Athena StripChart Widget.
 .SH BUGS
-\fBxload\fP waits for \fBnvidia\-smi\fP to finish at every update, and does not
+\fBxgpuload\fP waits for \fBnvidia\-smi\fP to finish at every update, and does not
 redraw its window in the meantime.
 .SH AUTHORS
 K. Shane Hartman (MIT-LCS) and Stuart A. Malone (MIT-LCS);
