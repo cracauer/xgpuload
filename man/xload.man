@@ -15,10 +15,7 @@ The
 program displays a periodically updating histogram of the GPU load.
 It obtains the load by running
 .BR nvidia\-smi (1),
-which must be in the search path.
-For the time being, it is run on the host \fIclasper\fP using
-.BR ssh (1),
-which must be able to log in without prompting.
+or the command given in the environment variable \fBXLOAD_NVIDIA_SMI\fP.
 .PP
 The load ranges from 0 (idle) to 1 (100% utilization).
 If there is more than one GPU, the average over all GPUs that report their
@@ -103,6 +100,17 @@ to get the default host and display number.
 .TP 8
 .B PATH
 to find \fBnvidia\-smi\fP.
+.TP 8
+.B XLOAD_NVIDIA_SMI
+the command to run instead of \fBnvidia\-smi\fP.
+It is interpreted by the shell, with the \fBnvidia\-smi\fP options that
+\fBxload\fP needs added at the end.
+For example, this displays the GPU load of another host:
+.sp
+.nf
+    XLOAD_NVIDIA_SMI="ssh \-Tx \-o BatchMode=yes somehost nvidia\-smi" xload
+.fi
+.sp
 .TP 8
 .B XENVIRONMENT
 to get the name of a resource file that overrides the global resources

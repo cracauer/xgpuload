@@ -47,22 +47,16 @@ from the X Consortium.
 #include "xload.h"
 
 /*
- * Temporary: host to run nvidia-smi on, using ssh.  Remove this definition to
- * run nvidia-smi on the local machine.
+ * Prints one line per GPU, holding its utilization as an integer percentage.
+ *
+ * The environment variable XLOAD_NVIDIA_SMI replaces the plain "nvidia-smi",
+ * for example with "ssh somehost nvidia-smi".  The shell expands it, and eval
+ * makes quoting inside it work.  Commands such as ssh must not read from our
+ * terminal, hence /dev/null.
  */
-#define GPU_SSH_HOST "clasper"
-
-/* Fail rather than prompt for a password or hang on an unreachable host */
-#ifdef GPU_SSH_HOST
-# define GPU_COMMAND_PREFIX \
-    "ssh -nTx -o BatchMode=yes -o ConnectTimeout=5 " GPU_SSH_HOST " "
-#else
-# define GPU_COMMAND_PREFIX ""
-#endif
-
-/* Prints one line per GPU, holding its utilization as an integer percentage */
-#define GPU_LOAD_COMMAND GPU_COMMAND_PREFIX \
-    "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits"
+#define GPU_LOAD_COMMAND \
+    "eval \"${XLOAD_NVIDIA_SMI:-nvidia-smi}" \
+    " --query-gpu=utilization.gpu --format=csv,noheader,nounits\" </dev/null"
 
 void InitLoadPoint(void)
 {
