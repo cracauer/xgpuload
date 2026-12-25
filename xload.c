@@ -52,7 +52,7 @@ from the X Consortium.
 
 
 /*
- * xload - display system load average in a window
+ * xload - display GPU load in a window
  */
 
 #ifdef HAVE_CONFIG_H

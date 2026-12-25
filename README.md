@@ -1,4 +1,5 @@
-xload displays a periodically updating histogram of the system load average.
+xload displays a periodically updating histogram of the GPU load, as
+reported by nvidia-smi.
 
 All questions regarding this software should be directed at the
 Xorg mailing list:

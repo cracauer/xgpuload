@@ -1,7 +1,7 @@
 .\"
 .TH XLOAD 1 2023-02-11 __xorgversion__
 .SH NAME
-xload \- system load average display for X
+xload \- GPU load display for X
 .SH SYNOPSIS
 .nf
 \fBxload\fP [\fI\-toolkitoption\fP ...] [\fB\-scale\fP \fIinteger\fP] [\fB\-update\fP \fIseconds\fP]
@@ -12,7 +12,17 @@ xload \- system load average display for X
 .SH DESCRIPTION
 The
 .B xload
-program displays a periodically updating histogram of the system load average.
+program displays a periodically updating histogram of the GPU load.
+It obtains the load by running
+.BR nvidia\-smi (1),
+which must be in the search path.
+For the time being, it is run on the host \fIclasper\fP using
+.BR ssh (1),
+which must be able to log in without prompting.
+.PP
+The load ranges from 0 (idle) to 1 (100% utilization).
+If there is more than one GPU, the average over all GPUs that report their
+utilization is shown.
 .SH OPTIONS
 .B Xload
 accepts all of the standard X Toolkit command line options (see
@@ -31,7 +41,7 @@ The default value is 1/2 the width of the current window.
 Smooth scrolling can be achieved by setting it to 1.
 .TP 8
 .B \-label \fIstring\fP
-The string to put into the label above the load average.
+The string to put into the label above the load graph.
 .TP 8
 .B \-nolabel
 If this command line option is specified then no label will be
@@ -40,15 +50,13 @@ displayed above the load graph.
 .B \-lights
 When specified, this option causes
 .B xload
-to display the current load average by using the keyboard leds;
-for a load average of \fIn\fP, xload lights the first \fIn\fP keyboard leds.
+to display the current load by using the keyboard leds;
+xload lights the first keyboard led when the GPU load is 90% or more.
 This option turns off the usual screen display.
 .TP 8
 .B \-scale \fIinteger\fP
 This option specifies the minimum number of tick marks in the histogram,
-where one division represents one load average point.
-If the load goes above this number, \fBxload\fP will create more divisions,
-but it will never use fewer than this number.
+where one division represents a load of 1 (100% GPU utilization).
 The default is 1.
 .TP 8
 .B \-update \fIseconds\fP
@@ -58,7 +66,8 @@ The minimum amount of time allowed between updates is 1 second.
 The default is 10.
 .TP 8
 .B \-remote \fIhost\fP
-This option tells \fBxload\fP to display the load of \fIhost\fP instead of
+This option tells \fBxload\fP to display the system load average (not the GPU
+load) of \fIhost\fP instead of
 \fIlocalhost\fP.
 \fBXload\fP gets the information from the \fBrwhod\fP database and consequently
 requires \fBrwhod\fP to be executing both on \fIlocalhost\fP and \fIhost\fP.
@@ -92,6 +101,9 @@ XLoad  xload
 .B DISPLAY
 to get the default host and display number.
 .TP 8
+.B PATH
+to find \fBnvidia\-smi\fP.
+.TP 8
 .B XENVIRONMENT
 to get the name of a resource file that overrides the global resources
 stored in the RESOURCE_MANAGER property.
@@ -105,14 +117,8 @@ specifies required resources
 .BR mem (__drivermansuffix__),
 Athena StripChart Widget.
 .SH BUGS
-On older platforms, this program may require the ability to open and read
-the special system file \fB/dev/kmem\fP.  Sites that do not allow general
-access to this file may need to make \fBxload\fP belong to the same group
-as \fB/dev/kmem\fP and turn on the \fIset group id\fP permission flag.
-.PP
-Reading the load average is inherently non-portable.
-Therefore, the routine used to read it (get_load.c)
-must be ported to each new operating system.
+\fBxload\fP waits for \fBnvidia\-smi\fP to finish at every update, and does not
+redraw its window in the meantime.
 .SH AUTHORS
 K. Shane Hartman (MIT-LCS) and Stuart A. Malone (MIT-LCS);
 .br
