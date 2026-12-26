@@ -1,5 +1,5 @@
 .\"
-.TH XGPULOAD 1 2026-12-25 __xorgversion__
+.TH XGPULOAD 1 2026-12-26 __xorgversion__
 .SH NAME
 xgpuload \- GPU load display for X
 .SH SYNOPSIS
@@ -13,9 +13,13 @@ xgpuload \- GPU load display for X
 The
 .B xgpuload
 program displays a periodically updating histogram of the GPU load.
-It obtains the load by running
-.BR nvidia\-smi (1),
-or the command given in the environment variable \fBXGPULOAD_NVIDIA_SMI\fP.
+For NVIDIA GPUs, it obtains the load by running
+.BR nvidia\-smi (1).
+If that is not installed or does not work, it uses the load that the Linux
+\fBamdgpu\fP driver reports for AMD GPUs.
+Only one of the two kinds of GPU is shown.
+The environment variables \fBXGPULOAD_COMMAND\fP and
+\fBXGPULOAD_NVIDIA_SMI\fP select other ways to obtain the load.
 .PP
 The load ranges from 0 (idle) to 1 (100% utilization).
 If there is more than one GPU, the average over all GPUs that report their
@@ -101,11 +105,23 @@ to get the default host and display number.
 .B PATH
 to find \fBnvidia\-smi\fP.
 .TP 8
+.B XGPULOAD_COMMAND
+a shell command that prints the load, run exactly as given.
+It must print one line for each GPU, holding a number from 0 to 100.
+If set, it takes precedence over everything else.
+For example, this displays the load of the AMD GPUs of another host:
+.sp
+.nf
+    XGPULOAD_COMMAND="ssh \-Tx \-o BatchMode=yes somehost \e
+        'cat /sys/class/drm/card*/device/gpu_busy_percent'" xgpuload
+.fi
+.sp
+.TP 8
 .B XGPULOAD_NVIDIA_SMI
 the command to run instead of \fBnvidia\-smi\fP.
 It is interpreted by the shell, with the \fBnvidia\-smi\fP options that
 \fBxgpuload\fP needs added at the end.
-For example, this displays the GPU load of another host:
+For example, this displays the load of the NVIDIA GPUs of another host:
 .sp
 .nf
     XGPULOAD_NVIDIA_SMI="ssh \-Tx \-o BatchMode=yes somehost nvidia\-smi" xgpuload
@@ -119,13 +135,16 @@ stored in the RESOURCE_MANAGER property.
 .TP
 .I __apploaddir__/XGpuLoad
 specifies required resources
+.TP
+.I /sys/class/drm/card*/device/gpu_busy_percent
+load of AMD GPUs
 .SH SEE ALSO
 .BR X (__miscmansuffix__),
 .BR xrdb (__appmansuffix__),
 .BR mem (__drivermansuffix__),
 Athena StripChart Widget.
 .SH BUGS
-\fBxgpuload\fP waits for \fBnvidia\-smi\fP to finish at every update, and does not
+\fBxgpuload\fP waits for \fBnvidia\-smi\fP or the command given to finish at every update, and does not
 redraw its window in the meantime.
 .SH AUTHORS
 K. Shane Hartman (MIT-LCS) and Stuart A. Malone (MIT-LCS);

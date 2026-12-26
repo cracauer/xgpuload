@@ -1,9 +1,10 @@
 xgpuload displays a periodically updating histogram of the GPU load, as
-reported by nvidia-smi.
+reported by nvidia-smi for NVIDIA GPUs or by the Linux amdgpu driver for AMD
+GPUs.
 
-To run a different command instead of the local nvidia-smi, for example to
-display the GPU load of another host, set the environment variable
-XGPULOAD_NVIDIA_SMI.  See the manual page for details.
+To get the load in a different way, for example from another host, set the
+environment variable XGPULOAD_NVIDIA_SMI or XGPULOAD_COMMAND.  See the manual
+page for details.
 
 xgpuload is derived from xload, the X.Org system load average display:
 
