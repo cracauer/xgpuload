@@ -15,8 +15,8 @@ The
 program displays a periodically updating histogram of the GPU load.
 For NVIDIA GPUs, it obtains the load by running
 .BR nvidia\-smi (1).
-If that is not installed or does not work, it uses the load that the Linux
-\fBamdgpu\fP driver reports for AMD GPUs.
+If that is not installed or does not work, it uses the load that the
+\fBamdgpu\fP driver of Linux or FreeBSD reports for AMD GPUs.
 Only one of the two kinds of GPU is shown.
 The environment variables \fBXGPULOAD_COMMAND\fP and
 \fBXGPULOAD_NVIDIA_SMI\fP select other ways to obtain the load.
@@ -109,7 +109,7 @@ to find \fBnvidia\-smi\fP.
 a shell command that prints the load, run exactly as given.
 It must print one line for each GPU, holding a number from 0 to 100.
 If set, it takes precedence over everything else.
-For example, this displays the load of the AMD GPUs of another host:
+For example, this displays the load of the AMD GPUs of another Linux host:
 .sp
 .nf
     XGPULOAD_COMMAND="ssh \-Tx \-o BatchMode=yes somehost \e
@@ -137,7 +137,8 @@ stored in the RESOURCE_MANAGER property.
 specifies required resources
 .TP
 .I /sys/class/drm/card*/device/gpu_busy_percent
-load of AMD GPUs
+load of AMD GPUs on Linux.
+On FreeBSD, the sysctls \fIsys.device.drmn*.gpu_busy_percent\fP are used instead.
 .SH SEE ALSO
 .BR X (__miscmansuffix__),
 .BR xrdb (__appmansuffix__),

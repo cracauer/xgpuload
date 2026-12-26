@@ -42,9 +42,14 @@ from the X Consortium.
 #endif
 
 #include <X11/Intrinsic.h>
-#include <glob.h>
 #include <stdio.h>
 #include <stdlib.h>
+#ifdef __FreeBSD__
+# include <sys/types.h>
+# include <sys/sysctl.h>
+#else
+# include <glob.h>
+#endif
 #include "xgpuload.h"
 
 /*
@@ -66,8 +71,14 @@ from the X Consortium.
 #define NVIDIA_COMMAND \
     "command -v nvidia-smi >/dev/null && nvidia-smi" NVIDIA_OPTIONS " </dev/null"
 
-/* Files of the Linux amdgpu driver with the same contents, one per GPU */
-#ifndef AMD_LOAD_FILES
+/*
+ * The amdgpu driver provides the same contents for each GPU, in files on Linux
+ * and in sysctls on FreeBSD.
+ */
+#ifdef __FreeBSD__
+# define AMD_LOAD_SYSCTL "sys.device.drmn%d.gpu_busy_percent"
+# define MAX_DRM_DEVICES 16
+#elif !defined(AMD_LOAD_FILES)
 # define AMD_LOAD_FILES "/sys/class/drm/card*/device/gpu_busy_percent"
 #endif
 
@@ -82,20 +93,25 @@ typedef struct {
 } GPUSum;
 
 static void
+AddPercentage(const char *text, GPUSum *sum)
+{
+    char *end;
+    long percent = strtol(text, &end, 10);
+
+    /* GPUs that don't report utilization print "[N/A]" or similar */
+    if (end == text || percent < 0 || percent > 100)
+	return;
+    sum->total += percent;
+    sum->gpus++;
+}
+
+static void
 AddPercentages(FILE *fp, GPUSum *sum)
 {
     char line[256];
 
-    while (fgets(line, sizeof(line), fp) != NULL) {
-	char *end;
-	long percent = strtol(line, &end, 10);
-
-	/* GPUs that don't report utilization print "[N/A]" or similar */
-	if (end == line || percent < 0 || percent > 100)
-	    continue;
-	sum->total += percent;
-	sum->gpus++;
-    }
+    while (fgets(line, sizeof(line), fp) != NULL)
+	AddPercentage(line, sum);
 }
 
 /*
@@ -127,6 +143,26 @@ ReadCommandLoad(const char *command, double *load)
     return AverageLoad(&sum, load);
 }
 
+#ifdef __FreeBSD__
+static Boolean
+ReadAMDLoad(double *load)
+{
+    GPUSum sum = { 0, 0 };
+
+    for (int i = 0; i < MAX_DRM_DEVICES; i++) {
+	char name[64], value[64];
+	size_t size = sizeof(value) - 1;
+
+	snprintf(name, sizeof(name), AMD_LOAD_SYSCTL, i);
+	/* Fails for missing devices and for GPUs of other makers */
+	if (sysctlbyname(name, value, &size, NULL, 0) != 0)
+	    continue;
+	value[size] = '\0';
+	AddPercentage(value, &sum);
+    }
+    return AverageLoad(&sum, load);
+}
+#else
 static Boolean
 ReadAMDLoad(double *load)
 {
@@ -146,6 +182,7 @@ ReadAMDLoad(double *load)
     globfree(&files);
     return AverageLoad(&sum, load);
 }
+#endif
 
 static Boolean
 IsSet(const char *variable)
